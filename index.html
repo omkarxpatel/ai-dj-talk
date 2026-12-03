@@ -33,6 +33,7 @@ img{max-width:100%}
 .slide .small{font-size:var(--small);color:var(--muted)}
 .slide .big{font-size:var(--big);font-weight:800;line-height:.95;letter-spacing:-.05em;color:var(--red);white-space:nowrap;font-variant-numeric:tabular-nums}
 .slide .red{color:var(--red)}
+#learned{margin-top:18px;font-weight:700}
 .slide .say{font-size:48px;font-weight:800;line-height:1.08;letter-spacing:-.025em;text-wrap:balance}
 .note{display:none}
 .progress{position:fixed;left:0;top:0;height:6px;background:var(--red);transition:width .3s;z-index:3}
@@ -236,9 +237,9 @@ body{overflow:auto}
 <section class="slide s-end" data-time="4:15 to 5:00">
   <h2>Where it stands</h2>
   <div class="three">
-    <div><h3>Works</h3><ul><li>Learns songs by ear, overnight</li><li>Ranks a playlist against what's playing</li><li>Says why out loud and queues the pick</li></ul></div>
+    <div><h3>Works</h3><ul><li>Learns songs by ear, overnight</li><li>Ranks a playlist against what's playing</li><li>Says why out loud and queues the pick</li></ul><p class="red" id="learned" hidden></p></div>
     <div><h3>Can't</h3><ul><li>Crossfade or beatmatch. Spotify's copy protection keeps the raw audio out of reach.</li></ul></div>
-    <div><h3>Next</h3><ul><li>Tune the weights by ear</li><li>Let it run the queue by itself</li></ul><p class="red" id="learned" hidden></p></div>
+    <div><h3>Next</h3><ul><li>Tune the weights by ear</li><li>Let it run the queue by itself</li></ul></div>
   </div>
   <p class="say">Spotify took the data away. Listening got it back. The taste in it is still a person's.</p>
   <p class="small">Sources: Seaver, <i>Computing Taste</i> (2022); Eriksson et al., <i>Spotify Teardown</i> (2019); TechCrunch, November 27, 2024.</p>
@@ -258,7 +259,7 @@ body{overflow:auto}
 <script>
 {
   // After tonight's learning run, put the count here (e.g. 412) and it shows on the last slide.
-  const LEARNED = null;
+  const LEARNED = 30;
 
   const stage = document.getElementById('stage');
   const slides = [...stage.querySelectorAll('.slide')];
@@ -274,7 +275,7 @@ body{overflow:auto}
 
   if (LEARNED !== null) {
     const el = document.getElementById('learned');
-    el.textContent = LEARNED + ' songs learned in one overnight run.';
+    el.textContent = LEARNED + ' songs learned in one run.';
     el.hidden = false;
   }
 
